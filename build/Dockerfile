@@ -1,7 +1,7 @@
-FROM python:3.9-slim-buster
+FROM python:3.12-slim
 
 LABEL Name="Python Flask Demo App" Version=1.4.2
-LABEL org.opencontainers.image.source = "https://github.com/benc-uk/python-demoapp"
+LABEL org.opencontainers.image.source = "https://github.com/azigani/python_pipeline_cicd"
 
 ARG srcDir=src
 WORKDIR /app

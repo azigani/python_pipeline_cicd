@@ -9,11 +9,11 @@ fi
 
 read -r -d '' NOTES << EOM
 \`\`\`
-docker pull ghcr.io/benc-uk/python-demoapp:$VER
+docker pull ghcr.io/azigani/python_pipeline_cicd:$VER
 \`\`\`
 
 \`\`\`
-docker run --rm -it -p 5000:5000 ghcr.io/benc-uk/python-demoapp:$VER
+docker run --rm -it -p 5000:5000 ghcr.io/azigani/python_pipeline_cicd:$VER
 \`\`\`
 EOM
 

@@ -29,7 +29,7 @@ Some PR guidance:
 
 High level steps:
 
-1. Fork the repo and create your branch from `master` or `main`.
+1. Fork the repo and create your branch from `master`.
 2. If you've changed APIs, update the documentation.
 3. Ensure the test suite (if any) passes (run `make lint`).
 4. Make sure your code lints (run `make lint`).
@@ -41,7 +41,7 @@ In short, when you submit code changes, your submissions are understood to be un
 
 ## Report bugs using Github's issues
 
-This project uses GitHub issues to track public bugs. Report a bug by [opening a new issue](./issues/new/choose)
+This project uses [GitHub issues](https://github.com/azigani/python_pipeline_cicd/issues) to track bugs. [Open a new issue](https://github.com/azigani/python_pipeline_cicd/issues/new/choose).
 
 ## Write bug reports with detail, background, and sample code
 

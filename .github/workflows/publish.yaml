@@ -4,9 +4,13 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+  packages: write
+
 env:
   IMAGE_REG: ghcr.io
-  IMAGE_REPO: benc-uk/python-demoapp
+  IMAGE_REPO: azigani/python_pipeline_cicd
 
 jobs:
   publish-image:

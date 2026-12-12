@@ -1,12 +1,7 @@
-# Used by `image`, `push` & `deploy` targets, override as required
+# Used by `image` and `push` targets, override as required
 IMAGE_REG ?= ghcr.io
-IMAGE_REPO ?= benc-uk/python-demoapp
+IMAGE_REPO ?= azigani/python_pipeline_cicd
 IMAGE_TAG ?= latest
-
-# Used by `deploy` target, sets Azure webap defaults, override as required
-AZURE_RES_GROUP ?= temp-demoapps
-AZURE_REGION ?= uksouth
-AZURE_SITE_NAME ?= pythonapp-$(shell git rev-parse --short HEAD)
 
 # Used by `test-api` target
 TEST_HOST ?= localhost:5000
@@ -14,7 +9,7 @@ TEST_HOST ?= localhost:5000
 # Don't change
 SRC_DIR := src
 
-.PHONY: help lint lint-fix image push run deploy undeploy clean test-api .EXPORT_ALL_VARIABLES
+.PHONY: help lint lint-fix image push run clean test test-report test-api
 .DEFAULT_GOAL := help
 
 help:  ## 💬 This help message
@@ -40,18 +35,6 @@ run: venv  ## 🏃 Run the server locally using Python & Flask
 	. $(SRC_DIR)/.venv/bin/activate \
 	&& python src/run.py
 
-deploy:  ## 🚀 Deploy to Azure Web App 
-	az group create --resource-group $(AZURE_RES_GROUP) --location $(AZURE_REGION) -o table
-	az deployment group create --template-file deploy/webapp.bicep \
-		--resource-group $(AZURE_RES_GROUP) \
-		--parameters webappName=$(AZURE_SITE_NAME) \
-		--parameters webappImage=$(IMAGE_REG)/$(IMAGE_REPO):$(IMAGE_TAG) -o table 
-	@echo "### 🚀 Web app deployed to https://$(AZURE_SITE_NAME).azurewebsites.net/"
-
-undeploy:  ## 💀 Remove from Azure 
-	@echo "### WARNING! Going to delete $(AZURE_RES_GROUP) 😲"
-	az group delete -n $(AZURE_RES_GROUP) -o table --no-wait
-
 test: venv  ## 🎯 Unit tests for Flask app
 	. $(SRC_DIR)/.venv/bin/activate \
 	&& pytest -v
@@ -60,7 +43,7 @@ test-report: venv  ## 🎯 Unit tests for Flask app (with report output)
 	. $(SRC_DIR)/.venv/bin/activate \
 	&& pytest -v --junitxml=test-results.xml
 
-test-api: .EXPORT_ALL_VARIABLES  ## 🚦 Run integration API tests, server must be running 
+test-api:  ## 🚦 Run integration API tests, server must be running
 	cd tests \
 	&& npm install newman \
 	&& ./node_modules/.bin/newman run ./postman_collection.json --env-var apphost=$(TEST_HOST)
