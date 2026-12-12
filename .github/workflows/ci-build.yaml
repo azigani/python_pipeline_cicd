@@ -28,7 +28,7 @@ jobs:
         run: make test-report
 
       - name: 'Upload test results'
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         # Disabled when running locally with the nektos/act tool
         if: ${{ always() && !env.ACT }}
         with:
